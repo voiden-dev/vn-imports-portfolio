@@ -41,3 +41,8 @@ Os quatro testes específicos desta edição verificam a recusa do modo comercia
 O relatório de dependências está em [audit-portfolio.json](audit-portfolio.json). A auditoria representa o banco de avisos disponível na data da execução, não uma garantia permanente. O aviso de descontinuação do ESLint 9 permanece; a versão é mantida por compatibilidade com os plugins instalados.
 
 Não foram testados pagamentos reais, serviços comerciais externos ou instalação no Windows. O CI configurado em `.github/workflows/quality.yml` executa suas próprias verificações; consulte a aba Actions para o resultado de cada commit.
+
+
+## Revalidação de 31/12/2026
+
+A auditoria remota passou a sinalizar dependências vulneráveis (incluindo Vite, ws e js-yaml). Atualizados os overrides de minimatch e ws para versões corrigidas e as demais dependências transitivas compatíveis, sem `--force`. Checkout limpo, Node 24: publicação segura, lint, typecheck, 36 Vitest, build e 5 Playwright passaram. As auditorias completa e de produção reportaram 0 vulnerabilidades. Nenhum pagamento ou estoque real foi acionado. CI remoto será acompanhado antes da integração.
