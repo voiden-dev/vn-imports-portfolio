@@ -42,7 +42,7 @@ As capturas mostram a edição demonstrativa com o catálogo ilustrativo. Fotogr
 Requisito: **Node.js 24 LTS** e npm.
 
 ```bash
-git clone https://github.com/DevKaz-source/vn-imports-portfolio.git
+git clone https://github.com/voiden-dev/vn-imports-portfolio.git
 cd vn-imports-portfolio
 npm ci
 npm run setup
