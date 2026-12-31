@@ -42,7 +42,7 @@ The screenshots show the demo edition and its sample catalog. Fashion photograph
 Requirements: **Node.js 24 LTS** and npm.
 
 ```bash
-git clone https://github.com/DevKaz-source/vn-imports-portfolio.git
+git clone https://github.com/voiden-dev/vn-imports-portfolio.git
 cd vn-imports-portfolio
 npm ci
 npm run setup
