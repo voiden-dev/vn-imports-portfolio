@@ -1,6 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdir } from "node:fs/promises";
 const product = "/produto/camiseta-heavyweight-preta";
 async function rejectCookies(page: Page) {
   const reject = page.getByRole("button", { name: "REJEITAR OPCIONAIS" });
@@ -41,7 +40,8 @@ async function loadImages(page: Page) {
     window.scrollTo(0, 0);
   });
 }
-async function capture(page: Page, path: string, fullPage = true) {
+async function capture(page: Page, filename: string, fullPage = true) {
+  const path = test.info().outputPath(filename);
   await page.evaluate(async () => {
     document.documentElement.style.scrollBehavior = "auto";
     (document.activeElement as HTMLElement)?.blur();
@@ -83,9 +83,8 @@ test("home desktop/mobile, imagens, acessibilidade e ausência de erros", async 
     await page.locator("h1").evaluate((el) => getComputedStyle(el).fontFamily),
   ).toMatch(/barlow/i);
   await audit(page);
-  await mkdir("docs", { recursive: true });
-  await capture(page, "docs/home-desktop.jpg", false);
-  await capture(page, "docs/preview-desktop.png", false);
+  await capture(page, "home-desktop.jpg", false);
+  await capture(page, "preview-desktop.png", false);
   await page.setViewportSize({ width: 390, height: 844 });
   await loadImages(page);
   expect(
@@ -99,8 +98,8 @@ test("home desktop/mobile, imagens, acessibilidade e ausência de erros", async 
   ).toBeVisible();
   await page.getByRole("button", { name: "Fechar", exact: true }).click();
   await audit(page);
-  await capture(page, "docs/home-mobile.png");
-  await capture(page, "docs/preview-mobile.png", false);
+  await capture(page, "home-mobile.png");
+  await capture(page, "preview-mobile.png", false);
   expect(errors).toEqual([]);
 });
 test("produto: estoque esgotado, guia, zoom, favoritos persistentes e busca", async ({
@@ -125,7 +124,7 @@ test("produto: estoque esgotado, guia, zoom, favoritos persistentes e busca", as
     page.getByRole("button", { name: "Salvar nos favoritos" }),
   ).toHaveAttribute("aria-pressed", "true");
   await audit(page);
-  await capture(page, "docs/produto.png");
+  await capture(page, "produto.png");
   await page.goto("/favoritos");
   await expect(page.locator(".product-card")).toHaveCount(1);
   await page.goto("/produtos");
@@ -147,8 +146,16 @@ test("sacola: quantidade, persistência, frete inválido e remoção", async ({
       name: "Aumentar quantidade de Camiseta Heavyweight",
     })
     .click();
+  await expect(page.getByRole("dialog").locator(".quantity span")).toHaveText(
+    "2",
+  );
   await page.getByRole("link", { name: "VER SACOLA COMPLETA" }).click();
+  // Wait for the client navigation and rendered cart, not an arbitrary delay.
+  // Reloading before the URL changes can reload the product page instead.
+  await expect(page).toHaveURL(/\/sacola(?:$|[?#])/);
+  await expect(page.locator(".quantity span")).toHaveText("2");
   await page.reload();
+  await expect(page).toHaveURL(/\/sacola(?:$|[?#])/);
   await expect(page.locator(".quantity span")).toHaveText("2");
   await page.getByLabel("CEP para calcular frete").fill("123");
   await page.getByRole("button", { name: "CALCULAR", exact: true }).click();
@@ -198,7 +205,7 @@ test("checkout sem conta: cupom, frete, pedido, aprovação e acesso privado", a
   ).toBeVisible();
   await page.getByRole("checkbox", { name: /Li e aceito/ }).check();
   await audit(page);
-  await capture(page, "docs/checkout.png");
+  await capture(page, "checkout.png");
   await page
     .getByRole("button", { name: "CRIAR PEDIDO DEMONSTRATIVO" })
     .click();
@@ -218,7 +225,7 @@ test("checkout sem conta: cupom, frete, pedido, aprovação e acesso privado", a
   await expect(
     page.getByRole("heading", { name: "Pagamento aprovado", exact: true }),
   ).toBeVisible();
-  await capture(page, "docs/pedido.png");
+  await capture(page, "pedido.png");
 });
 test("admin protegido, login, upload, edição de produto e histórico de estoque", async ({
   page,
@@ -229,7 +236,7 @@ test("admin protegido, login, upload, edição de produto e histórico de estoqu
   await expect(page).toHaveURL(/\/admin\/login/);
   await login(page);
   await audit(page);
-  await capture(page, "docs/admin.png");
+  await capture(page, "admin.png");
   await page.getByRole("button", { name: "Produtos", exact: true }).click();
   await page
     .getByRole("button", { name: "Camiseta Heavyweight", exact: false })

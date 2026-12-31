@@ -42,7 +42,7 @@ The screenshots show the demo edition and its sample catalog. Fashion photograph
 Requirements: **Node.js 24 LTS** and npm.
 
 ```bash
-git clone https://github.com/DevKaz-source/vn-imports-portfolio.git
+git clone https://github.com/voiden-dev/vn-imports-portfolio.git
 cd vn-imports-portfolio
 npm ci
 npm run setup
@@ -60,7 +60,7 @@ The demo interface is in Brazilian Portuguese. The walkthrough below keeps the o
 ## Demo walkthrough
 
 1. Open **Camiseta Heavyweight**, select size **P** (small), and add it to your bag. Size **M** (medium) starts out of stock.
-2. Proceed to checkout and use fictional information only. Enter the address manually; this edition makes no external postal-code lookup.
+2. At checkout use fictional information, for example Cliente Demo, `cliente.demo@example.com`, postal code `79002000`, and Rua de Teste, 10, Campo Grande/MS. Enter the address manually; the demo makes no external postal-code lookup.
 3. Calculate demo shipping and try coupon `VNDEMO10`, limited to one use per email address.
 4. Create the order and click **Simular pagamento aprovado** (simulate an approved payment). No charge is made.
 5. In the admin dashboard, inspect the order, upload a test image, and adjust stock with a reason.
