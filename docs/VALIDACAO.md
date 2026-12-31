@@ -46,3 +46,6 @@ Não foram testados pagamentos reais, serviços comerciais externos ou instalaç
 ## Revalidação de 31/12/2026
 
 A auditoria remota passou a sinalizar dependências vulneráveis (incluindo Vite, ws e js-yaml). Atualizados os overrides de minimatch e ws para versões corrigidas e as demais dependências transitivas compatíveis, sem `--force`. Checkout limpo, Node 24: publicação segura, lint, typecheck, 36 Vitest, build e 5 Playwright passaram. As auditorias completa e de produção reportaram 0 vulnerabilidades. Nenhum pagamento ou estoque real foi acionado. CI remoto será acompanhado antes da integração.
+
+
+O primeiro CI após atualização das dependências passou na auditoria, lint, typecheck, 36 testes unitários e build, mas falhou uma asserção da sacola após reload. A regressão de navegador passou a aguardar a rota `/sacola` e a quantidade renderizada antes de recarregar, e verifica rota/quantidade também após o reload; sem retry artificial ou redução de cobertura. O teste específico passou 8/8 repetições no Chromium local, além de lint e typecheck. A execução remota completa é o gate final.

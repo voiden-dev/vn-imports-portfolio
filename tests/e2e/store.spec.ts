@@ -146,8 +146,16 @@ test("sacola: quantidade, persistência, frete inválido e remoção", async ({
       name: "Aumentar quantidade de Camiseta Heavyweight",
     })
     .click();
+  await expect(page.getByRole("dialog").locator(".quantity span")).toHaveText(
+    "2",
+  );
   await page.getByRole("link", { name: "VER SACOLA COMPLETA" }).click();
+  // Wait for the client navigation and rendered cart, not an arbitrary delay.
+  // Reloading before the URL changes can reload the product page instead.
+  await expect(page).toHaveURL(/\/sacola(?:$|[?#])/);
+  await expect(page.locator(".quantity span")).toHaveText("2");
   await page.reload();
+  await expect(page).toHaveURL(/\/sacola(?:$|[?#])/);
   await expect(page.locator(".quantity span")).toHaveText("2");
   await page.getByLabel("CEP para calcular frete").fill("123");
   await page.getByRole("button", { name: "CALCULAR", exact: true }).click();
